@@ -57,8 +57,8 @@ if __name__ == "__main__":
     aug1_X, aug1_Y = augment_data(X, Y, copies = 1, angle_range = 30, shift_range = 5)
     
 
-    idx = np.random.choice(X.shape[0], size=35000, replace=False)
-    aug2_X, aug2_Y = augment_data(X[idx], Y[idx], copies = 1, angle_range = 15, shift_range = 3)
+    # idx = np.random.choice(X.shape[0], size=35000, replace=False)
+    aug2_X, aug2_Y = augment_data(X, Y, copies = 1, angle_range = 15, shift_range = 3)
     X = np.concatenate([X, aug1_X, aug2_X], axis=0)
     Y = np.concatenate([Y, aug1_Y, aug2_Y], axis=0)
 
