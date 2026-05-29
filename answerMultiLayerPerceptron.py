@@ -7,9 +7,9 @@ from autograd.BaseNode import *
 
 # 超参数
 # TODO: You can change the hyperparameters here
-lr = 1e-3   # 学习率
+lr = 7e-3   # 学习率
 wd1 = 1e-5  # L1正则化
-wd2 = 1e-5  # L2正则化
+wd2 = 5e-3  # L2正则化
 batchsize = 128
 
 def buildGraph(Y):
@@ -19,6 +19,7 @@ def buildGraph(Y):
     @return: Graph类的实例, 建好的图
     """
     # TODO: YOUR CODE HERE
-    nodes = [StdScaler(mnist.mean_X, mnist.std_X), Linear(mnist.num_feat, 128),\
+    nodes = [StdScaler(mnist.mean_X, mnist.std_X), Linear(mnist.num_feat, 256),\
+             BatchNorm(256), relu(), Linear(256, 128), BatchNorm(128),\
              relu(), Linear(128, mnist.num_class), LogSoftmax(), NLLLoss(Y), ]
     return Graph(nodes)
